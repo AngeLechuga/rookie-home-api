@@ -1,0 +1,206 @@
+.footer-container {
+  width: 100%;
+  height: auto;
+}
+.footer-botom-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background-color: #1b56cb;
+}
+
+.footer-info-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  /* padding: 0.5rem 1rem; */
+  padding-bottom: 3rem;
+  width: 100%;
+  background-color: #1f1f20;
+  flex: 1 1 250px;
+}
+
+.footer-info-container div:last-child {
+  /* margin-left: 25px; */
+}
+
+.footer-info-item-logo {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 35px;
+  width: 30%;
+  /* margin-right: 200px; */
+  font-size: 1.25rem;
+  margin-left: 25px;
+  margin-right: 25px;
+  flex: 1 1 250px;
+}
+
+.footer-info-item-logo p {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  margin-top: 15px;
+  max-width: 510px;
+  line-height: 20px;
+}
+
+.footer-info-items-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  width: 100%;
+  flex: 1 1 250px;
+}
+
+.footer-info-item {
+  width: 150px;
+  margin-right: 25px;
+  padding-top: 35px;
+  height: auto;
+}
+
+.footer-info-item h4 {
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.footer-info-item ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-info-item ul li {
+  margin-bottom: 0.5rem;
+}
+.footer-info-item ul li a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.footer-info-item ul li a:hover {
+  color: #9abcff;
+}
+
+.footer-botom-container span {
+  font-size: 1rem;
+  color: #f9f4f5;
+  margin-left: 25px;
+}
+.social-icons {
+  color: #f9f4f5;
+  margin: 25px;
+}
+.social-icons i {
+  margin-left: 1rem;
+  color: #f9f4f5;
+  font-size: 1.2rem;
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+.social-icons i:hover {
+  transform: scale(1.2);
+  color: #212325;
+}
+
+/* Dispositivos muy pequeños (teléfonos en orientación vertical) */
+@media only screen and (max-width: 480px) {
+  .footer-info-item-logo {
+    width: 100%;
+    flex: 1 1 250px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  .footer-info-items-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-info-item {
+    margin: 0;
+    width: 100%;
+  }
+  .footer-botom-container {
+    padding-top: 1rem;
+    flex-direction: column;
+  }
+  .social-icons {
+    margin-top: 25px;
+    margin-bottom: 25px;
+  }
+}
+
+/* Teléfonos en orientación horizontal (pantallas pequeñas y medianas) */
+@media only screen and (min-width: 481px) and (max-width: 767px) {
+  .footer-info-container {
+    flex-direction: column;
+  }
+  .footer-info-item-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    flex: 1 1 0;
+    margin-bottom: 25px;
+    margin-left: 0;
+  }
+  .footer-info-items-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-botom-container {
+    /* padding: 1rem; */
+  }
+}
+
+/* Tablets en orientación vertical (pantallas medianas) */
+@media only screen and (min-width: 768px) and (max-width: 1023px) {
+  .footer-info-container {
+    flex-direction: column;
+  }
+  .footer-info-item-logo {
+    width: 100%;
+    flex: 1 1 0;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: left;
+    margin-left: 0;
+  }
+  .footer-info-item-logo {
+    text-align: center;
+  }
+  .footer-info-items-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Tablets en orientación horizontal y laptops pequeñas (pantallas grandes) */
+@media only screen and (min-width: 1024px) and (max-width: 1279px) {
+}
+
+/* Desktops grandes y pantallas grandes */
+@media only screen and (min-width: 1280px) {
+}

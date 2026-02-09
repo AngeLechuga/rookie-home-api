@@ -1,0 +1,95 @@
+---
+// COMPONENTS
+import Layout from '../layouts/Layout.astro';
+import PropertyCard from '../components/PropertyCard.astro';
+// API
+import { listAllProperties, listPropertiesToMainBanner } from '../api/propertiesApi';
+//CSS
+import '../css/home.css';
+
+const response = await listAllProperties();
+const bannerResponse = await listPropertiesToMainBanner();
+
+const properties = response.status === 200 ? response.data : [];
+const mainBannerProperties = bannerResponse.status === 200 ? bannerResponse.data : [];
+---
+
+<Layout>
+  <div class="container home-container">
+    <!-- MAIN PROPERTIES -->
+    { 
+      mainBannerProperties?.length >= 3 
+      && (
+          <section class="section-container">
+          <h3>Propiedades destacadas</h3>
+          <div class="promotions-items-container">
+            <div class="main-item-container">
+              <PropertyCard width="100%" height="100%" property={mainBannerProperties?.[0]} />
+            </div>
+            <div class="secondary-item-container">
+              <PropertyCard
+                width="100%"
+                height="100%"
+                marginBottom="25px"
+                property={mainBannerProperties?.[1]}
+              />
+              <PropertyCard width="100%" height="100%" property={mainBannerProperties?.[2]} />
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+
+    <!-- PROPERTIES GRID SECTION-->
+    <section class="section-properties-grid-container">
+      <!-- SEARCH SECTION -->
+      <div class="search-properties-container">
+        <h3>Encuentra tu siguiente inversión</h3>
+        <div class="search-properties-input-container">
+          <input
+            id="search-property-input"
+            type="text"
+            class="search-input"
+            placeholder="Inmuebles en Guadalajara..."
+          />
+          <span class="search-icon">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </span>
+        </div>
+      </div>
+      <!-- GRID -->
+      <div class="properties-grid-container">
+        {
+          properties?.map((property: any) => (
+            <PropertyCard
+              property={property}
+              flexGrow={1}
+              flexShrink={1}
+              flexBasis="350px"
+              height="480px"
+            />
+          ))
+        }
+      </div>
+
+      <a href="/propiedades/buscador" class="section-properties-grid-container-see-more-button">
+        Ver todos los inmuebles
+      </a>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  const input = document.getElementById('search-property-input');
+
+  input?.addEventListener('keyup', event => {
+    if (event.key === 'Enter') {
+      const value = input.value.trim();
+      if (value) {
+        console.log('Buscar:', value);
+        window.location.href = `/propiedades/buscador?q=${encodeURIComponent(value)}`;
+      }
+    }
+  });
+</script>

@@ -1,0 +1,119 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { listAllProperties } from "../../api/propertiesApi";
+import { standarPriceFormatter } from "../../service/formatterUtils";
+import "@splidejs/splide/dist/css/splide.min.css";
+import "../../css/property.css";
+import Carousel from "../../components/Carousel/Carousel.astro";
+import AddreesAsideCard from "../../components/AddreesAsideCard.astro";
+
+export async function getStaticPaths() {
+  const response = await listAllProperties();
+  const properties = response.status === 200 ? response.data : [];
+  return properties.map((property: any) => ({
+    params: { slug: property.slug },
+    props: { ...property },
+  }));
+}
+
+const descriptionBase =
+  "Casa moderna con excelente ubicación y acabados de alta calidad, cercana a colegios, supermercados y transporte público.";
+
+const {
+  id,
+  formattedAddress,
+  price,
+  mainImage,
+  images,
+  address,
+  state,
+  city,
+  neighborhood,
+  description = descriptionBase,
+  toilet,
+  bedroom,
+  parking,
+  landSquareMeters,
+  buildSquareMeters,
+} = Astro.props;
+
+const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(formattedAddress)}&t=&z=17&ie=UTF8&iwloc=&output=embed`;
+---
+
+<Layout>
+  <div class="container property-main-container">
+    <!-- DATA ECTION -->
+    <div class="property-data-section-container">
+      <!-- GALLERY -->
+      <div class="property-data-serction_images-container">
+        <Carousel images={[mainImage, ...images]} />
+      </div>
+      <div class="property-data-section_address-container">
+        <AddreesAsideCard
+          price={price}
+          address={address}
+          neighborhood={neighborhood}
+          city={city}
+          state={state}
+          sticky={false}
+        />
+      </div>
+
+      <!-- DESCRIPTION -->
+      <div class="property-data-serction_description-container">
+        <h2>Descripción</h2>
+        <p>{description}</p>
+      </div>
+      <!-- FIELDS -->
+      <div class="property-data-serction_fields-container">
+        <h2>Características</h2>
+        <ul class="features-list">
+          <li><i class="fas fa-bath"></i> Baños: {toilet}</li>
+          <li><i class="fas fa-bed"></i> Habitaciones: {bedroom}</li>
+          <li><i class="fas fa-car"></i> Estacionamiento: {parking}</li>
+          <li>
+            <i class="fas fa-vector-square"></i> Terreno: {landSquareMeters} m²
+          </li>
+          <li>
+            <i class="fas fa-ruler-combined"></i> Construcción: {
+              buildSquareMeters
+            } m²
+          </li>
+        </ul>
+      </div>
+      <!-- UBICATION -->
+      <div class="property-data-serction_ubication-container">
+        <h2>Ubicación</h2>
+        <iframe
+          src={mapEmbedUrl}
+          width="100%"
+          height="450"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <!-- CONTACT -->
+      <div class="property-data-serction_contact-container">
+        <h2>Contacto</h2>
+        <input type="text" placeholder="Tu nombre" />
+        <input type="email" placeholder="Correo electrónico" />
+        <textarea placeholder="Mensaje"></textarea>
+        <button>Enviar mensaje</button>
+      </div>
+    </div>
+    <!-- SIDE BAR SECTION -->
+    <aside class="property-sidebar-container">
+      <div class="property-sidebar_address-card-aside">
+        <AddreesAsideCard
+          price={price}
+          address={address}
+          neighborhood={neighborhood}
+          city={city}
+          state={state}
+          sticky
+        />
+      </div>
+    </aside>
+  </div>
+</Layout>

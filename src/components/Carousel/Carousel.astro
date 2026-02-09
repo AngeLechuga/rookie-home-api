@@ -1,0 +1,101 @@
+---
+import './carousel.css';
+import Modal from '../Modal/Modal.astro';
+const { images } = Astro.props;
+---
+
+<!-- GALLERY -->
+<div class="carousel-main-container">
+  <!-- MAIN SLIDER -->
+  <div class="splide" id="main-slider">
+    <div class="splide__track">
+      <ul id="ma" class="splide__list">
+        {
+          images.map((imageItem: string) => (
+            <li class="splide__slide">
+              <img
+                data-src={imageItem}
+                src={imageItem}
+                alt="Imagen secundaria 1"
+                class="clickable-image"
+                data-image={imageItem}
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+  <!-- THUMNAIL -->
+  <div class="splide" id="thumbnail-slider">
+    <div class="splide__track">
+      <ul class="splide__list">
+        {
+          images.map((imageItem: string) => (
+            <li class="splide__slide">
+              <img src={imageItem} class="clickable-image" data-image={imageItem} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</div>
+
+<Modal isOpen={false} imageUrl="" />
+
+<script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+
+<script type="module">
+  window.addEventListener('DOMContentLoaded', () => {
+    const main = new Splide('#main-slider', {
+      type: 'fade',
+      heightRatio: 0.5,
+      pagination: false,
+      arrows: true,
+      cover: false,
+      breakpoints: {
+        639: {
+          heightRatio: 0.5,
+        },
+      },
+    });
+
+    const thumbnails = new Splide('#thumbnail-slider', {
+      fixedWidth: 100,
+      height: 70,
+      isNavigation: true,
+      gap: 10,
+      focus: 'number',
+      pagination: false,
+      cover: true,
+      arrows: false,
+      breakpoints: {
+        639: {
+          fixedWidth: 90,
+          height: 70,
+        },
+      },
+    }).mount();
+
+    main.sync(thumbnails).mount();
+
+    // Add click handlers for images
+    document.querySelectorAll('.clickable-image').forEach(img => {
+      img.addEventListener('click', () => {
+        const modal = document.querySelector('.modal');
+        const modalImg = modal?.querySelector('.modal-image');
+        if (modal && modalImg) {
+          modalImg.setAttribute('src', img.getAttribute('data-image') || '');
+          modal.classList.add('modal-open');
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .clickable-image {
+    cursor: pointer;
+  }
+</style>

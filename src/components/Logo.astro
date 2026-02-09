@@ -1,0 +1,17 @@
+---
+import logo from "../assets/rookie_home.avif";
+import "../css/logo.css";
+
+const { hover = true, width = "170px", colorText = "#3b6dcf" } = Astro.props;
+---
+
+<a
+  href="/"
+  class=`logo-container ${ hover ? "logo-container-with-hover" : ""}`
+  style=`width: ${width}`
+>
+  <div class="logo-image-container">
+    <img src={logo.src} alt="" width="35px" height="35px" />
+  </div>
+  <span style={`color: ${colorText};`}>Rookie Home</span>
+</a>
